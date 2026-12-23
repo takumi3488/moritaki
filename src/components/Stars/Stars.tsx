@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import React, { FC } from "react"
 
 type Props = {
   stars: number
@@ -6,8 +6,16 @@ type Props = {
 const Stars: FC<Props> = ({ stars }) => {
   return (
     <span>
-      {Array(stars).fill(null).map((_, i) => <FilledStar key={i} />)}
-      {Array(5 - stars).fill(null).map((_, i) => <OutlinedStar key={i} />)}
+      {Array(stars)
+        .fill(null)
+        .map((_, i) => (
+          <FilledStar key={i} />
+        ))}
+      {Array(5 - stars)
+        .fill(null)
+        .map((_, i) => (
+          <OutlinedStar key={i} />
+        ))}
     </span>
   )
 }

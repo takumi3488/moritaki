@@ -5,9 +5,8 @@ import Layout from "../components/Layout"
 import BookCards from "../components/BookCards/BookCards"
 import { createTitle } from "../utils/createTitle"
 
-
 const TopPage: FC<PageProps<Queries.TopPageQuery>> = ({ data }) => {
-  const books = data.allMarkdownRemark.edges.map(edge => edge.node!.frontmatter!) as BookCardProps[]
+  const books = data.allMarkdownRemark.edges.map((edge) => edge.node!.frontmatter!) as BookCardProps[]
   return (
     <Layout>
       <BookCards books={books} />
@@ -19,7 +18,7 @@ export default TopPage
 
 export const query = graphql`
   query TopPage {
-    allMarkdownRemark(sort: {order: DESC, fields: frontmatter___updatedDate}) {
+    allMarkdownRemark(sort: { order: DESC, fields: frontmatter___updatedDate }) {
       edges {
         node {
           frontmatter {

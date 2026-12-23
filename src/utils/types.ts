@@ -1,6 +1,6 @@
 type RequiredNotNull<T> = {
-  [P in keyof T]: NonNullable<T[P]>;
-};
+  [P in keyof T]: NonNullable<T[P]>
+}
 
 export type Genre = {
   name: string
@@ -11,14 +11,16 @@ export type Genre = {
   }[]
 }
 
-export type BookCardProps = RequiredNotNull<NonNullable<Queries.TopPageQuery["allMarkdownRemark"]["edges"][number]["node"]["frontmatter"]>>
+export type BookCardProps = RequiredNotNull<
+  NonNullable<Queries.TopPageQuery["allMarkdownRemark"]["edges"][number]["node"]["frontmatter"]>
+>
 
 export type GenresAndSubGenres = {
   allMarkdownRemark: {
     edges: {
       node: {
         frontmatter: {
-          genre: string,
+          genre: string
           subgenre: string
         }
       }

@@ -13,7 +13,9 @@
     "build": "gatsby build",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "bun check --no-script",
+    "fmt": "bun fmt --no-script",
+    "lint": "bun lint --no-script"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.0.0",
@@ -38,6 +40,7 @@
     "@types/node": "^26.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "ajv": "8.18.0",
     "autoprefixer": "^10.4.12",
     "gatsby-plugin-postcss": "^6.0.0",
     "postcss": "^8.4.16",
@@ -45,7 +48,6 @@
     "typescript": "^7.0.0"
   },
   "volta": {
-    "node": "26.15.0",
-    "yarn": "1.22.22"
+    "node": "26.15.0"
   }
 }
