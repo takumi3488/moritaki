@@ -1,5 +1,5 @@
-import React from 'react'
-import AsideList from './AsideList'
+import React from "react"
+import AsideList from "./AsideList"
 
 const MobileAside = () => {
   return (

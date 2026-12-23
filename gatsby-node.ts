@@ -1,7 +1,7 @@
-import { CreatePagesArgs, GatsbyNode } from 'gatsby'
-import path from 'path'
-import { getSortedGenres } from './src/utils/getSortedGenres'
-import { Genre, GenresAndSubGenres } from './src/utils/types'
+import { CreatePagesArgs, GatsbyNode } from "gatsby"
+import path from "path"
+import { getSortedGenres } from "./src/utils/getSortedGenres"
+import { GenresAndSubGenres } from "./src/utils/types"
 
 type GraphQL = CreatePagesArgs["graphql"]
 type CreatePage = CreatePagesArgs["actions"]["createPage"]
@@ -38,33 +38,34 @@ const createGenrePages = async (graphql: GraphQL, createPage: CreatePage) => {
     path: `/`,
     component: path.resolve("src/templates/top.tsx"),
     context: {
-      genres
-    }
+      genres,
+    },
   })
 
   // ジャンルごとのページを作成
-  genres.forEach(genre => {
+  genres.forEach((genre) => {
     createPage({
       path: `/genres/${genre.name}`,
       component: path.resolve("src/templates/genre.tsx"),
       context: {
-        genreName: genre.name
-      }
+        genreName: genre.name,
+      },
     })
   })
 
   // サブジャンルごとのページを作成
-  genres.flatMap(genre => genre.subgenres).map(subgenre => {
-    createPage({
-      path: `/subgenres/${subgenre.name}`,
-      component: path.resolve("src/templates/subgenre.tsx"),
-      context: {
-        subgenreName: subgenre.name
-      }
+  genres
+    .flatMap((genre) => genre.subgenres)
+    .map((subgenre) => {
+      createPage({
+        path: `/subgenres/${subgenre.name}`,
+        component: path.resolve("src/templates/subgenre.tsx"),
+        context: {
+          subgenreName: subgenre.name,
+        },
+      })
     })
-  })
 }
-
 
 const createBookReviewPages = async (graphql: GraphQL, createPage: CreatePage) => {
   type CreateBookReviewPages = {
@@ -92,14 +93,14 @@ const createBookReviewPages = async (graphql: GraphQL, createPage: CreatePage) =
     }
   `)
   if (res.errors) throw res.errors
-  const slugs = res.data!.allMarkdownRemark.edges.map(edge => edge.node.frontmatter.slug);
-  slugs.forEach(slug => {
+  const slugs = res.data!.allMarkdownRemark.edges.map((edge) => edge.node.frontmatter.slug)
+  slugs.forEach((slug) => {
     createPage({
       path: `/book_reviews/${slug}`,
       component: path.resolve("src/templates/bookReview.tsx"),
       context: {
-        slug
-      }
+        slug,
+      },
     })
   })
 }

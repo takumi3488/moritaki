@@ -1,4 +1,4 @@
-import type { GatsbyConfig } from "gatsby";
+import type { GatsbyConfig } from "gatsby"
 
 const config: GatsbyConfig = {
   siteMetadata: {
@@ -15,30 +15,30 @@ const config: GatsbyConfig = {
           {
             resolve: "gatsby-remark-images",
             options: {
-              maxWidth: 630
+              maxWidth: 630,
             },
           },
           {
             resolve: "gatsby-remark-external-links",
             options: {
               target: "_blank",
-              rel: "noopener"
-            }
-          }
-        ]
-      }
+              rel: "noopener",
+            },
+          },
+        ],
+      },
     },
     "gatsby-plugin-sharp",
     "gatsby-transformer-sharp",
     {
-      resolve: 'gatsby-source-filesystem',
+      resolve: "gatsby-source-filesystem",
       options: {
-        "name": "books",
-        "path": "./src/contents/books/",
+        name: "books",
+        path: "./src/contents/books/",
       },
       __key: "books",
     },
   ],
-};
+}
 
-export default config;
+export default config

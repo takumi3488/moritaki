@@ -1,7 +1,7 @@
-import { graphql, HeadFC, PageProps } from 'gatsby'
-import React, { FC, useEffect } from 'react'
-import { TwitterShareButton } from 'react-share'
-import Layout from '../components/Layout'
+import { graphql, HeadFC, PageProps } from "gatsby"
+import React, { FC } from "react"
+import { XShareButton } from "react-share"
+import Layout from "../components/Layout"
 
 declare global {
   interface Window {
@@ -12,15 +12,20 @@ declare global {
 const BookReview: FC<PageProps<Queries.BookReviewPageQuery>> = ({ data }) => {
   const book = data.markdownRemark!
   return (
-    <Layout title={`[書評]『${book.frontmatter!.title}』`} >
-      <article className='bg-white w-full p-4 md:p-8'>
-        <img src={book.frontmatter!.thumbnail!} alt="サムネイル" className={`
+    <Layout title={`[書評]『${book.frontmatter!.title}』`}>
+      <article className="bg-white w-full p-4 md:p-8">
+        <img
+          src={book.frontmatter!.thumbnail!}
+          alt="サムネイル"
+          className={`
           mx-auto
           w-56
           max-w-full
           mb-8
-        `} />
-        <h2 className={`
+        `}
+        />
+        <h2
+          className={`
             text-xl
             lg:text-2xl
             font-bold
@@ -32,23 +37,27 @@ const BookReview: FC<PageProps<Queries.BookReviewPageQuery>> = ({ data }) => {
             decoration-[rgba(246,255,0,0.77)]
             underline-offset-[-0.2rem]
           `}
-          style={{ textDecorationSkipInk: "none" }}>[書評]『{book.frontmatter!.title}』</h2>
+          style={{ textDecorationSkipInk: "none" }}
+        >
+          [書評]『{book.frontmatter!.title}』
+        </h2>
         <section dangerouslySetInnerHTML={{ __html: book.html! }} className="markdown" />
         <div className="text-center mt-8">
-          <TwitterShareButton title={`もりた記 | [書評]『${book.frontmatter!.title}』`} url={`https://moritaki.takumi3488.com/book_reviews/${book.frontmatter?.slug}`}>
-            <p className='twitter-share-button'>
-              ツイートする
-            </p>
-          </TwitterShareButton>
+          <XShareButton
+            text={`もりた記 | [書評]『${book.frontmatter!.title}』`}
+            url={`https://moritaki.takumi3488.com/book_reviews/${book.frontmatter?.slug}`}
+          >
+            <p className="twitter-share-button">ツイートする</p>
+          </XShareButton>
         </div>
       </article>
-    </Layout >
+    </Layout>
   )
 }
 
 export const query = graphql`
   query BookReviewPage($slug: String!) {
-    markdownRemark(frontmatter: {slug: {eq: $slug}}) {
+    markdownRemark(frontmatter: { slug: { eq: $slug } }) {
       frontmatter {
         difficulty
         genre
@@ -65,6 +74,8 @@ export const query = graphql`
   }
 `
 
-export default BookReview;
+export default BookReview
 
-export const Head: HeadFC<Queries.BookReviewPageQuery> = ({ data }) => <title>[書評]『{data.markdownRemark!.frontmatter!.title}』</title>
+export const Head: HeadFC<Queries.BookReviewPageQuery> = ({ data }) => (
+  <title>[書評]『{data.markdownRemark!.frontmatter!.title}』</title>
+)
