@@ -34,7 +34,7 @@
     "react-dom": "^19.0.0",
     "react-share": "^6.0.0",
     "remark-gfm": "^4.0.0",
-    "sass": "^1.109.0"
+    "sass": "^2.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
